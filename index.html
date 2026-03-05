@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2C1810">
+<title>🐔 Huhn-Eierwärmer Häkelanleitung</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#FBF7F2;--card:#FFFFFF;--dark:#1A1008;--text:#3D3225;--muted:#9C8E7C;
+  --amber:#D4900A;--amber-light:#FFF6E0;--amber-border:#F5DFA8;
+  --red:#C0392B;--red-light:#FDEDED;--red-border:#F5C6CB;
+  --green:#27AE60;--green-light:#EAFAF1;--green-border:#A9DFBF;
+  --purple:#8E44AD;--purple-light:#F5EEF8;
+  --shadow:0 1px 3px rgba(26,16,8,0.06),0 4px 12px rgba(26,16,8,0.04);
+  --shadow-lg:0 4px 24px rgba(26,16,8,0.1);
+  --radius:16px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden;line-height:1.6}
+
+/* ── Header ── */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(251,247,242,0.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(212,144,10,0.12);padding:14px 20px 10px}
+.hdr-row{display:flex;align-items:center;gap:12px}
+.hdr h1{font-family:'Playfair Display',Georgia,serif;font-size:17px;color:var(--dark);flex:1}
+.hdr-icon{font-size:22px}
+.menu-btn{background:none;border:1px solid rgba(0,0,0,0.08);border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--muted);transition:all .15s}
+.menu-btn:active{background:rgba(0,0,0,0.04);transform:scale(.95)}
+.prog{margin-top:10px;display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:5px;background:#EDE8E0;border-radius:9px;overflow:hidden}
+.prog-fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#D4900A,#E8682A);transition:width .6s cubic-bezier(.4,0,.2,1)}
+.prog-txt{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;min-width:42px;text-align:right}
+
+/* ── Nav ── */
+.nav-ov{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.nav-ov.open{opacity:1;pointer-events:all}
+.nav-pan{position:absolute;right:0;top:0;bottom:0;width:min(300px,85vw);background:var(--card);padding:24px 20px;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);overflow-y:auto;box-shadow:-8px 0 32px rgba(0,0,0,0.12)}
+.nav-ov.open .nav-pan{transform:translateX(0)}
+.nav-h{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:20px;color:var(--dark)}
+.nav-i{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;margin-bottom:3px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .15s}
+.nav-i:active,.nav-i.act{background:var(--amber-light);color:var(--amber)}
+.nav-i .ck{margin-left:auto;font-size:14px;color:var(--green)}
+
+/* ── Content ── */
+.wrap{max-width:520px;margin:0 auto;padding:20px 20px 110px}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.sec-ico{font-size:30px;line-height:1}
+.sec-t{font-family:'Playfair Display',serif;font-size:24px;color:var(--dark);line-height:1.2}
+
+/* ── Cards ── */
+.card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.04)}
+.card-t{font-weight:800;font-size:16px;margin-bottom:10px;color:var(--dark);display:flex;align-items:center;gap:8px}
+.card p,.card .txt{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:8px}
+
+/* ── Info boxes ── */
+.info{border-radius:14px;padding:14px 16px;margin:14px 0;font-size:13px;line-height:1.6}
+.info-amber{background:var(--amber-light);border:1px solid var(--amber-border);color:#7A5C00}
+.info-red{background:var(--red-light);border:1px solid var(--red-border);color:#8B1A1A}
+.info-green{background:var(--green-light);border:1px solid var(--green-border);color:#1B6F3A}
+.info-purple{background:var(--purple-light);border:1px solid #D7BDE2;color:#6C3483}
+.info b,.info strong{font-weight:800}
+
+/* ── Material list ── */
+.mat{display:flex;align-items:flex-start;gap:14px;padding:14px 0}
+.mat+.mat{border-top:1px solid #F2EDE6}
+.mat-i{font-size:26px;width:40px;text-align:center;flex-shrink:0}
+.mat-n{font-weight:700;font-size:14px;color:var(--dark)}
+.mat-d{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ── Badges ── */
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bdg{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.bdg-g{background:var(--green-light);color:#1B6F3A}
+.bdg-a{background:var(--amber-light);color:#7A5C00}
+
+/* ── SVG Diagrams ── */
+.dia{margin:16px auto;display:block;max-width:100%}
+
+/* ── Round tracker — Ribblr-inspired ── */
+.rnd{border:1.5px solid #EDE8E0;border-radius:14px;margin-bottom:10px;overflow:hidden;background:var(--card);transition:all .25s}
+.rnd.act{border-color:var(--amber);box-shadow:0 2px 16px rgba(212,144,10,0.12)}
+.rnd.done{border-color:var(--green-border);background:#FAFFF7}
+.rnd-top{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.rnd-ck{width:26px;height:26px;border-radius:50%;border:2px solid #D5CFC5;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;color:#fff;transition:all .2s;background:transparent}
+.rnd.done .rnd-ck{background:var(--green);border-color:var(--green)}
+.rnd-badge{min-width:44px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:11px;flex-shrink:0;letter-spacing:.3px}
+.rnd-txt{flex:1;font-weight:600;font-size:14px;color:var(--text)}
+.rnd-cnt{font-size:12px;color:var(--muted);font-weight:700;flex-shrink:0;background:#F5F0E8;padding:3px 10px;border-radius:8px}
+.rnd-sp{font-size:10px;font-weight:800;background:var(--red-light);color:var(--red);padding:2px 8px;border-radius:8px;flex-shrink:0;margin-left:4px}
+.rnd-det{padding:0 16px 16px;font-size:13px;color:#5A4E40;line-height:1.7;display:none;border-top:1px solid #F2EDE6;margin-top:0;padding-top:14px}
+.rnd.act .rnd-det{display:block}
+
+/* ── Video link ── */
+.vid-link{display:inline-flex;align-items:center;gap:6px;background:#FF0000;color:#fff;padding:6px 14px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;margin-top:8px;transition:opacity .15s}
+.vid-link:active{opacity:.8}
+.vid-link svg{width:16px;height:16px;fill:currentColor}
+
+/* ── Steps ── */
+.stp{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.stp-n{width:30px;height:30px;border-radius:50%;background:var(--amber);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;margin-top:2px}
+.stp-t{font-size:14px;line-height:1.6}
+
+/* ── Variant cards ── */
+.var-hd{padding:12px 16px;border-radius:14px 14px 0 0;color:#fff;font-weight:800;font-size:14px;text-align:center;letter-spacing:.3px}
+.var-bd{padding:18px}
+.var-sec{margin-bottom:18px}
+.var-sec:last-child{margin-bottom:0}
+.var-lb{font-weight:800;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:10px;color:var(--dark)}
+.var-dot{width:20px;height:20px;border-radius:6px;flex-shrink:0}
+.var-ol{list-style:decimal;padding-left:22px;font-size:13px;color:#5A4E40;line-height:2}
+
+/* ── Tip items ── */
+.tip-i{display:flex;align-items:flex-start;gap:14px;padding:14px 0}
+.tip-i+.tip-i{border-top:1px solid #F2EDE6}
+.tip-e{font-size:26px;width:40px;text-align:center;flex-shrink:0}
+.tip-t{font-weight:800;font-size:14px;margin-bottom:2px;color:var(--dark)}
+.tip-d{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* ── Progress summary ── */
+.prog-sum{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.prog-chip{font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;display:flex;align-items:center;gap:4px}
+
+/* ── Chicken illustration ── */
+.chick{display:block;margin:16px auto;max-width:180px}
+
+/* ── Footer ── */
+.ftr{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(251,247,242,0.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(212,144,10,0.1);padding:12px 20px max(12px,env(safe-area-inset-bottom))}
+.ftr-row{display:flex;gap:10px;max-width:520px;margin:0 auto}
+.btn{flex:1;padding:13px;border-radius:14px;border:none;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:all .15s;letter-spacing:.3px}
+.btn:disabled{opacity:.25;cursor:not-allowed}
+.btn-b{background:#EDE8E0;color:var(--text)}
+.btn-b:active:not(:disabled){background:#E0D8CC;transform:scale(.98)}
+.btn-n{background:linear-gradient(135deg,#D4900A,#E06820);color:#fff;box-shadow:0 4px 16px rgba(212,104,32,0.25)}
+.btn-n:active:not(:disabled){transform:scale(.97)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.anim{animation:fadeUp .4s ease-out}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-row">
+    <span class="hdr-icon">🐔</span>
+    <h1 id="hdrTitle">Huhn-Eierwärmer</h1>
+    <button class="menu-btn" onclick="toggleNav()" aria-label="Menü">☰</button>
+  </div>
+  <div class="prog">
+    <div class="prog-bar"><div class="prog-fill" id="pFill"></div></div>
+    <div class="prog-txt" id="pTxt"></div>
+  </div>
+</header>
+
+<div class="nav-ov" id="navOv" onclick="toggleNav()">
+  <div class="nav-pan" onclick="event.stopPropagation()">
+    <div class="nav-h">Inhaltsverzeichnis</div>
+    <div id="navList"></div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<footer class="ftr">
+  <div class="ftr-row">
+    <button class="btn btn-b" id="bBack" onclick="go(-1)">← Zurück</button>
+    <button class="btn btn-n" id="bNext" onclick="go(1)">Weiter →</button>
+  </div>
+</footer>
+
+<script>
+// ═══ DATA ═══
+const S=[
+  {id:'intro',t:'Übersicht',ic:'🐔'},
+  {id:'mat',t:'Material',ic:'🧶'},
+  {id:'tech',t:'Neue Techniken',ic:'📖'},
+  {id:'body',t:'Körper häkeln',ic:'🪡'},
+  {id:'close',t:'Abschluss',ic:'✂️'},
+  {id:'felt',t:'Gesicht: Filz',ic:'🎨'},
+  {id:'croch',t:'Gesicht: Gehäkelt',ic:'🧵'},
+  {id:'tips',t:'Anfänger-Tipps',ic:'💡'},
+];
+let cur=0,aRnd=-1,done={};
+
+// ═══ SVG DIAGRAMS ═══
+const dMR=`<svg viewBox="0 0 320 100" class="dia"><rect width="320" height="100" rx="12" fill="#FFF9F0"/>
+<g transform="translate(16,12)"><text x="0" y="11" font-size="11" font-weight="700" fill="#7A5C00" font-family="Source Sans 3,sans-serif">Fadenring (Magic Ring):</text>
+<g transform="translate(0,22)"><circle cx="28" cy="26" r="20" fill="none" stroke="#D4900A" stroke-width="3" stroke-dasharray="4 3"/><text x="28" y="30" text-anchor="middle" font-size="9" fill="#9C8E7C" font-family="sans-serif">Ring</text></g>
+<text x="68" y="50" font-size="22" fill="#D5CFC5">→</text>
+<g transform="translate(88,22)"><circle cx="28" cy="26" r="20" fill="none" stroke="#D4900A" stroke-width="2.5"/>
+<line x1="28" y1="26" x2="28" y2="8" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="28" y1="26" x2="44" y2="16" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="28" y1="26" x2="44" y2="36" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="28" y1="26" x2="28" y2="44" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="28" y1="26" x2="12" y2="36" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="28" y1="26" x2="12" y2="16" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/>
+<text x="28" y="58" text-anchor="middle" font-size="9" fill="#9C8E7C" font-family="sans-serif">6 fM hinein</text></g>
+<text x="168" y="50" font-size="22" fill="#D5CFC5">→</text>
+<g transform="translate(190,22)"><circle cx="22" cy="26" r="14" fill="#D4900A" opacity=".15"/><circle cx="22" cy="26" r="4" fill="#D4900A"/><text x="22" y="50" text-anchor="middle" font-size="8" fill="#9C8E7C" font-family="sans-serif">zuziehen!</text></g>
+</g></svg>`;
+
+const dInc=`<svg viewBox="0 0 320 72" class="dia"><rect width="320" height="72" rx="12" fill="#F0FAF4"/>
+<g transform="translate(16,8)"><text x="0" y="11" font-size="11" font-weight="700" fill="#1B6F3A" font-family="Source Sans 3,sans-serif">Zunahme (zun) — 2 fM in 1 Masche:</text>
+<g transform="translate(20,22)"><rect x="0" y="4" width="28" height="30" rx="6" fill="#FFF6E0" stroke="#D4900A" stroke-width="2"/><text x="14" y="24" text-anchor="middle" font-size="13" fill="#7A5C00" font-weight="700" font-family="sans-serif">1</text></g>
+<text x="72" y="42" font-size="22" fill="#D5CFC5">→</text>
+<g transform="translate(100,22)"><rect x="0" y="4" width="28" height="30" rx="6" fill="#EAFAF1" stroke="#27AE60" stroke-width="2"/><text x="14" y="24" text-anchor="middle" font-size="13" fill="#1B6F3A" font-weight="700" font-family="sans-serif">1</text>
+<rect x="36" y="4" width="28" height="30" rx="6" fill="#EAFAF1" stroke="#27AE60" stroke-width="2"/><text x="50" y="24" text-anchor="middle" font-size="13" fill="#1B6F3A" font-weight="700" font-family="sans-serif">2</text></g>
+<text x="190" y="56" font-size="9" fill="#9C8E7C" font-family="sans-serif">Zwei Mal in dieselbe Masche einstechen</text>
+</g></svg>`;
+
+const dDec=`<svg viewBox="0 0 320 72" class="dia"><rect width="320" height="72" rx="12" fill="#FDF2F2"/>
+<g transform="translate(16,8)"><text x="0" y="11" font-size="11" font-weight="700" fill="#8B1A1A" font-family="Source Sans 3,sans-serif">Abnahme (abn) — 2 Maschen zusammen:</text>
+<g transform="translate(10,22)"><rect x="0" y="4" width="28" height="30" rx="6" fill="#FFF6E0" stroke="#D4900A" stroke-width="2"/><text x="14" y="24" text-anchor="middle" font-size="13" fill="#7A5C00" font-weight="700" font-family="sans-serif">1</text>
+<rect x="36" y="4" width="28" height="30" rx="6" fill="#FFF6E0" stroke="#D4900A" stroke-width="2"/><text x="50" y="24" text-anchor="middle" font-size="13" fill="#7A5C00" font-weight="700" font-family="sans-serif">2</text></g>
+<text x="90" y="42" font-size="22" fill="#D5CFC5">→</text>
+<g transform="translate(120,22)"><rect x="0" y="4" width="32" height="30" rx="6" fill="#FDEDED" stroke="#C0392B" stroke-width="2"/><text x="16" y="24" text-anchor="middle" font-size="13" fill="#8B1A1A" font-weight="700" font-family="sans-serif">1</text></g>
+<text x="180" y="56" font-size="9" fill="#9C8E7C" font-family="sans-serif">Beide auf einmal abmaschen</text>
+</g></svg>`;
+
+const dBLO=`<svg viewBox="0 0 320 90" class="dia"><rect width="320" height="90" rx="12" fill="#FDF2F2"/>
+<g transform="translate(16,8)"><text x="0" y="12" font-size="11" font-weight="700" fill="#8B1A1A" font-family="Source Sans 3,sans-serif">Runde 11 — Nur hintere Maschenglieder:</text>
+<g transform="translate(0,24)"><text x="36" y="0" text-anchor="middle" font-size="9" fill="#9C8E7C" font-family="sans-serif">Normal</text>
+<path d="M16,12 L36,36 L56,12" stroke="#D4900A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="16" cy="11" r="6" fill="#27AE60" opacity=".8"/><text x="16" y="14" text-anchor="middle" font-size="6" fill="#fff" font-weight="700" font-family="sans-serif">V</text>
+<circle cx="56" cy="11" r="6" fill="#27AE60" opacity=".8"/><text x="56" y="14" text-anchor="middle" font-size="6" fill="#fff" font-weight="700" font-family="sans-serif">H</text>
+<text x="16" y="50" text-anchor="middle" font-size="7" fill="#27AE60" font-family="sans-serif">vorne</text>
+<text x="56" y="50" text-anchor="middle" font-size="7" fill="#27AE60" font-family="sans-serif">hinten</text></g>
+<g transform="translate(160,24)"><text x="36" y="0" text-anchor="middle" font-size="9" fill="#9C8E7C" font-family="sans-serif">Runde 11</text>
+<path d="M16,12 L36,36 L56,12" stroke="#D4900A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="16" cy="11" r="6" fill="#D5CFC5"/><text x="16" y="14" text-anchor="middle" font-size="7" fill="#fff" font-weight="700" font-family="sans-serif">✗</text>
+<circle cx="56" cy="11" r="6" fill="#C0392B"/><text x="56" y="14" text-anchor="middle" font-size="6" fill="#fff" font-weight="700" font-family="sans-serif">✓</text>
+<text x="16" y="50" text-anchor="middle" font-size="7" fill="#D5CFC5" font-family="sans-serif">skip</text>
+<text x="56" y="50" text-anchor="middle" font-size="7" fill="#C0392B" font-weight="700" font-family="sans-serif">hier!</text></g>
+</g></svg>`;
+
+const chick=`<svg viewBox="0 0 180 200" class="chick"><ellipse cx="90" cy="155" rx="24" ry="34" fill="#FFF8E7" stroke="#E8DCC8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="90" y="160" text-anchor="middle" font-size="9" fill="#C8B890" font-family="sans-serif">Ei</text><path d="M54,158 Q54,118 90,113 Q126,118 126,158 Z" fill="#FFF5E6" stroke="#D4900A" stroke-width="2"/><rect x="54" y="107" width="72" height="9" rx="2" fill="#F0E0C0" stroke="#C8A030" stroke-width="1.5"/><line x1="58" y1="110" x2="122" y2="110" stroke="#C8A030" stroke-width=".5" stroke-dasharray="2 2"/><line x1="58" y1="113" x2="122" y2="113" stroke="#C8A030" stroke-width=".5" stroke-dasharray="2 2"/><path d="M54,107 Q54,62 90,57 Q126,62 126,107 Z" fill="#FFFAF4" stroke="#D4900A" stroke-width="2"/><path d="M62,62 Q62,44 90,40 Q118,44 118,62 Z" fill="#FFF0E0" stroke="#D48010" stroke-width="1.5"/><path d="M80,40 Q77,24 83,22 Q87,28 90,21 Q93,28 97,22 Q103,24 100,40" fill="#C0392B" stroke="#A02020" stroke-width="1.5"/><circle cx="82" cy="70" r="3" fill="#1A1008"/><circle cx="81" cy="69" r="1" fill="#fff"/><polygon points="74,77 67,80 74,83" fill="#D4900A" stroke="#B08010" stroke-width="1"/><path d="M124,82 Q138,72 134,62 Q131,72 126,78" fill="#FFF0E0" stroke="#D4900A" stroke-width="1.5"/></svg>`;
+
+// ═══ ROUND DATA ═══
+const RD=[
+  {r:'1',i:'Fadenring mit 6 fM',n:6,c:'#D4900A',d:'Starte mit einem <strong>Fadenring</strong> und häkle 6 feste Maschen hinein.'+dMR+'<a href="https://www.youtube.com/results?search_query=fadenring+h%C3%A4keln+anf%C3%A4nger" target="_blank" rel="noopener" class="vid-link"><svg viewBox="0 0 24 24"><path d="M23 12l-10.5 6V6z"/></svg>YouTube: Fadenring lernen</a>'},
+  {r:'2',i:'Jede M verdoppeln: (zun) × 6',n:12,c:'#D4900A',d:'In jede der 6 Maschen <strong>2 fM</strong> häkeln.'+dInc},
+  {r:'3',i:'(1 fM, zun) × 6',n:18,c:'#D4900A',d:'1 normale fM, dann eine Zunahme — das Ganze 6× wiederholen.'},
+  {r:'4',i:'(2 fM, zun) × 6',n:24,c:'#D4900A',d:'2 normale fM, dann eine Zunahme — 6× wiederholen.'},
+  {r:'5',i:'(3 fM, zun) × 6',n:30,c:'#D4900A',d:'3 fM, dann Zunahme — 6×. <strong>Ab jetzt immer 30 Maschen!</strong>'},
+  {r:'6–10',i:'30 fM pro Runde (× 5 Runden)',n:30,c:'#27AE60',d:'Einfach geradeaus: 5 Runden je 30 fM. Keine Zu-/Abnahmen.<br><br>💡 <strong>Maschenmarkierer immer umsetzen!</strong>'},
+  {r:'11',i:'30 fM — nur hintere Maschenglieder!',n:30,c:'#C0392B',sp:1,d:'<strong>⭐ Wichtigste Runde!</strong> Nur in die <strong>hintere Schlinge</strong> einstechen!'+dBLO+'Das erzeugt die sichtbare Kante — den Bündchen-Effekt wie beim Original!<br><a href="https://www.youtube.com/results?search_query=hintere+maschenglieder+h%C3%A4keln" target="_blank" rel="noopener" class="vid-link"><svg viewBox="0 0 24 24"><path d="M23 12l-10.5 6V6z"/></svg>YouTube: Hintere Maschenglieder</a>'},
+  {r:'12–20',i:'30 fM pro Runde (× 9 Runden)',n:30,c:'#27AE60',d:'Wieder normal in <strong>beide</strong> Maschenglieder. 9 Runden je 30 fM.'},
+  {r:'21',i:'(3 fM, abn) × 6',n:24,c:'#E06820',d:'Abnahmen — der Kopf wird schmaler.'+dDec+'3 fM, dann Abnahme — 6× wiederholen.'},
+  {r:'22',i:'(2 fM, abn) × 6',n:18,c:'#E06820',d:'2 fM, dann Abnahme — 6×. <strong>Letzte Runde! 🎉</strong>'},
+];
+
+// ═══ RENDERERS ═══
+function rIntro(){
+  const doneCount=Object.keys(done).length;
+  const chips=doneCount>0?`<div class="prog-sum"><div class="prog-chip" style="background:var(--green-light);color:#1B6F3A">✓ ${doneCount}/${RD.length} Runden erledigt</div></div>`:'';
+  return `<p class="txt">Wir häkeln einen süßen <strong>Huhn-Eierwärmer</strong> — perfekt für den Frühstückstisch! Für Anfänger, die schon Schals gehäkelt haben und jetzt <strong>in Runden</strong> arbeiten lernen.</p>
+  ${chips}
+  <div class="card"><div class="card-t">✅ Was du schon kannst</div><div class="badges">${['Luftmaschen','Feste Maschen','Kettmaschen'].map(s=>`<span class="bdg bdg-g">✓ ${s}</span>`).join('')}</div></div>
+  <div class="card"><div class="card-t">⭐ Was du hier lernst</div><div class="badges">${['Fadenring','Spiralrunden','Zunahmen','Abnahmen','Hint. Maschenglieder'].map(s=>`<span class="bdg bdg-a">★ ${s}</span>`).join('')}</div></div>
+  ${chick}`}
+
+function rMat(){
+  const m=[{i:'🧶',n:'Baumwollgarn weiß/creme',d:'~50 g (z.B. Schachenmayr Catania)'},{i:'🪝',n:'Häkelnadel 3,0–3,5 mm',d:'Passend zum Garn'},{i:'📌',n:'Maschenmarkierer',d:'Oder Sicherheitsnadel — unverzichtbar!'},{i:'🪡',n:'Wollnadel',d:'Zum Vernähen der Fäden'},{i:'❤️',n:'Rotes & gelbes Garn oder Filz',d:'Für Kamm und Schnabel'},{i:'👁️',n:'Schwarze Perlen oder Garn',d:'Für die Augen (4 mm)'}];
+  return `<div class="card">${m.map(x=>`<div class="mat"><div class="mat-i">${x.i}</div><div><div class="mat-n">${x.n}</div><div class="mat-d">${x.d}</div></div></div>`).join('')}</div>
+  <div class="info info-amber">💡 <strong>Baumwollgarn</strong> ergibt das gleichmäßigste Maschenbild. Acryl geht auch, wird aber weicher.</div>`}
+
+function rTech(){
+  return `<div class="card"><div class="card-t">🔄 Fadenring (Magic Ring)</div><p class="txt">Der Start für alle Runden-Projekte. Schließt sich eng zusammen — kein Loch in der Mitte!</p>${dMR}
+  <div class="info info-green">💡 <strong>Alternative für Anfänger:</strong> 3 Lm häkeln → mit Km zum Ring schließen → 6 fM in den Ring. Etwas einfacher, kleines Loch bleibt.</div>
+  <a href="https://www.youtube.com/results?search_query=fadenring+h%C3%A4keln+anf%C3%A4nger+deutsch" target="_blank" rel="noopener" class="vid-link"><svg viewBox="0 0 24 24"><path d="M23 12l-10.5 6V6z"/></svg>YouTube: Fadenring lernen</a></div>
+  <div class="card"><div class="card-t">📈 Zunahme (zun)</div><p class="txt">Einfach zwei feste Maschen in dieselbe Masche häkeln — so wird das Stück breiter.</p>${dInc}</div>
+  <div class="card"><div class="card-t">📉 Abnahme (abn)</div><p class="txt">Zwei Maschen zu einer zusammenhäkeln — so wird das Stück schmaler.</p>${dDec}
+  <a href="https://www.youtube.com/results?search_query=feste+maschen+zusammen+abmaschen+h%C3%A4keln" target="_blank" rel="noopener" class="vid-link"><svg viewBox="0 0 24 24"><path d="M23 12l-10.5 6V6z"/></svg>YouTube: Abnahmen häkeln</a></div>
+  <div class="card"><div class="card-t">🔍 Hintere Maschenglieder</div><p class="txt">Jede Masche hat oben ein V = 2 Schlingen. Normal stichst du unter beide. In Runde 11 nur unter die hintere!</p>${dBLO}</div>`}
+
+function rBody(){
+  const doneCount=Object.keys(done).length;
+  return `<div class="info info-red">⚠️ <strong>Spiralrunden:</strong> Runden werden NICHT mit Kettmasche geschlossen. Einfach weiter im Kreis. Maschenmarkierer am Rundenanfang setzen!</div>
+  ${chick}
+  <div class="prog-sum"><div class="prog-chip" style="background:${doneCount===RD.length?'var(--green-light)':'#F5F0E8'};color:${doneCount===RD.length?'#1B6F3A':'var(--muted)'}">
+  ${doneCount===RD.length?'🎉 Alle Runden geschafft!':'✓ '+doneCount+' / '+RD.length+' Runden'}</div>
+  <div class="prog-chip" style="background:var(--amber-light);color:#7A5C00">Tippe zum Abhaken ✓</div></div>
+  ${RD.map((r,i)=>`<div class="rnd${aRnd===i?' act':''}${done[i]?' done':''}" id="rnd${i}">
+    <div class="rnd-top" onclick="toggleR(${i})">
+      <div class="rnd-ck" onclick="event.stopPropagation();toggleDone(${i})">${done[i]?'✓':''}</div>
+      <div class="rnd-badge" style="background:${r.c}">Rd ${r.r}</div>
+      <div class="rnd-txt">${r.i}</div>
+      <div class="rnd-cnt">${r.n} M</div>
+      ${r.sp?'<div class="rnd-sp">Kante!</div>':''}
+    </div>
+    <div class="rnd-det">${r.d}</div>
+  </div>`).join('')}`}
+
+function rClose(){
+  return `<div class="card"><div class="card-t">🧵 Obere Öffnung schließen</div>
+  <div class="stp"><div class="stp-n">1</div><div class="stp-t">Faden mit <strong>~20 cm Restlänge</strong> abschneiden.</div></div>
+  <div class="stp"><div class="stp-n">2</div><div class="stp-t">Die Öffnung wird <strong>nicht</strong> komplett zugenäht!</div></div>
+  <div class="stp"><div class="stp-n">3</div><div class="stp-t">Letzte Runde <strong>flach zusammenlegen</strong>.</div></div>
+  <div class="stp"><div class="stp-n">4</div><div class="stp-t">Beide Seiten mit der Wollnadel zusammennähen.</div></div></div>
+  <div class="card"><div class="card-t">🐓 Schwänzchen (optional)</div>
+  <ol class="var-ol"><li>4 Luftmaschen häkeln</li><li>Ab der 2. Lm: 1 Km, 1 fM, 1 hSt</li><li>Hinten mittig auf den Körper nähen</li></ol></div>`}
+
+function rFelt(){
+  return `<div class="info info-amber">✨ <strong>Variante A — Filz</strong> — einfacher für Anfänger!</div>
+  <div class="card"><div class="var-sec"><div class="var-lb"><div class="var-dot" style="background:#C0392B"></div>Kamm (Rot)</div><p class="txt">Aus rotem Bastelfilz eine Kamm-Form schneiden: ca. 3 cm breit, 2 cm hoch, mit 2–3 Zacken. Oben auf die zusammengenähte Kante nähen.</p></div>
+  <div class="var-sec"><div class="var-lb"><div class="var-dot" style="background:#D4900A;clip-path:polygon(50% 0%,0% 100%,100% 100%)"></div>Schnabel (Gelb)</div><p class="txt">Kleines Dreieck (~1 cm) aus gelbem Filz. Vorne mittig aufnähen, Höhe Runde 19–20.</p></div>
+  <div class="var-sec"><div class="var-lb"><div class="var-dot" style="background:#1A1008;border-radius:50%"></div>Augen</div><p class="txt">2–3 Stiche mit schwarzem Garn übereinander sticken, oder kleine Perlen (4 mm) aufnähen. Links und rechts vom Schnabel.</p></div></div>
+  <div class="info info-amber">💡 Filz-Teile erst mit <strong>Textilkleber fixieren</strong>, dann festnähen — so verrutscht nichts!</div>`}
+
+function rCroch(){
+  return `<div class="info info-purple">✨ <strong>Variante B — Gehäkelt</strong> — alles in Wolle, kein Filz nötig</div>
+  <div class="card"><div class="var-sec"><div class="var-lb"><div class="var-dot" style="background:#C0392B"></div>Kamm (rotes Garn)</div>
+  <ol class="var-ol"><li>10 Lm + 1 Wende-Lm anschlagen</li><li>1 fM, 1 hSt, 2 St in 1 M, 1 hSt, 1 Km,<br>1 hSt, 2 St in 1 M, 1 hSt, 1 fM</li><li>Wellenförmige Leiste mit 2 Hügeln</li><li>Auf obere Kante des Körpers nähen</li></ol></div>
+  <div class="var-sec"><div class="var-lb"><div class="var-dot" style="background:#D4900A"></div>Schnabel (gelbes Garn)</div>
+  <ol class="var-ol"><li>Fadenring, 3 fM hinein</li><li>Wenden, 1 fM → ergibt Mini-Dreieck</li><li>Vorne mittig aufnähen (Höhe Rd 19–20)</li></ol></div></div>`}
+
+function rTips(){
+  const t=[
+    {e:'🔢',t:'Immer zählen!',d:'Nach JEDER Runde Maschen zählen. Verhindert 90% aller Fehler!'},
+    {e:'📌',t:'Maschenmarkierer',d:'Unverzichtbar bei Spiralrunden! Ohne verlierst du den Rundenbeginn.'},
+    {e:'💪',t:'Eher fest häkeln',d:'Der Eierwärmer soll seine Form halten. Lieber etwas fester.'},
+    {e:'🎥',t:'YouTube ist dein Freund',d:'Fadenring, Zunahmen, Abnahmen — alles als Video-Tutorial!'},
+    {e:'✂️',t:'Fäden sauber vernähen',d:'Jeden Faden ~3 cm durchs Innere führen, dann abschneiden.'},
+    {e:'🤗',t:'Perfektion ist überbewertet',d:'Handgemacht = charmant. Unregelmäßigkeiten gehören dazu!'},
+  ];
+  return `<div class="card">${t.map(x=>`<div class="tip-i"><div class="tip-e">${x.e}</div><div><div class="tip-t">${x.t}</div><div class="tip-d">${x.d}</div></div></div>`).join('')}</div>
+  <div style="text-align:center;padding:28px 0;color:var(--muted);font-size:14px">
+  <div style="font-size:40px;margin-bottom:8px">🐔</div>
+  <strong>Viel Spaß beim Häkeln!</strong><br>
+  <span style="font-size:12px">Dein Huhn ist bereit für den Frühstückstisch. 🐣</span></div>`}
+
+const RF=[rIntro,rMat,rTech,rBody,rClose,rFelt,rCroch,rTips];
+
+// ═══ ENGINE ═══
+function render(){
+  const s=S[cur],pct=((cur+1)/S.length*100);
+  document.getElementById('pFill').style.width=pct+'%';
+  document.getElementById('pTxt').textContent=(cur+1)+' / '+S.length;
+  document.getElementById('hdrTitle').textContent=s.t;
+  document.getElementById('main').innerHTML=`<div class="sec-h"><span class="sec-ico">${s.ic}</span><span class="sec-t">${s.t}</span></div><div class="anim">${RF[cur]()}</div>`;
+  document.getElementById('bBack').disabled=cur===0;
+  document.getElementById('bNext').disabled=cur===S.length-1;
+  document.getElementById('navList').innerHTML=S.map((x,i)=>`<button class="nav-i${i===cur?' act':''}" onclick="goTo(${i})"><span>${x.ic}</span><span>${x.t}</span>${i<=cur?'<span class="ck">✓</span>':''}</button>`).join('');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function go(d){const n=cur+d;if(n>=0&&n<S.length){cur=n;render()}}
+function goTo(i){cur=i;toggleNav();render()}
+function toggleNav(){document.getElementById('navOv').classList.toggle('open')}
+
+function toggleR(i){
+  aRnd=aRnd===i?-1:i;
+  document.querySelectorAll('.rnd').forEach((el,j)=>{
+    el.classList.toggle('act',j===aRnd);
+    const det=el.querySelector('.rnd-det');
+    if(det)det.style.display=j===aRnd?'block':'none';
+  });
+}
+
+function toggleDone(i){
+  if(done[i])delete done[i];else done[i]=true;
+  try{localStorage.setItem('hea-done',JSON.stringify(done))}catch(e){}
+  // Re-render just the round states without full re-render
+  document.querySelectorAll('.rnd').forEach((el,j)=>{
+    el.classList.toggle('done',!!done[j]);
+    const ck=el.querySelector('.rnd-ck');
+    if(ck)ck.textContent=done[j]?'✓':'';
+  });
+  // Update progress chips
+  const chips=document.querySelectorAll('.prog-chip');
+  if(chips.length>0){
+    const dc=Object.keys(done).length;
+    chips[0].textContent=dc===RD.length?'🎉 Alle Runden geschafft!':'✓ '+dc+' / '+RD.length+' Runden';
+    chips[0].style.background=dc===RD.length?'var(--green-light)':'#F5F0E8';
+    chips[0].style.color=dc===RD.length?'#1B6F3A':'var(--muted)';
+  }
+}
+
+// Swipe
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70){if(d<0&&cur<S.length-1)go(1);if(d>0&&cur>0)go(-1)}},{passive:true});
+
+// Restore progress
+try{const saved=localStorage.getItem('hea-done');if(saved)done=JSON.parse(saved)}catch(e){}
+
+render();
+</script>
+</body>
+</html>
